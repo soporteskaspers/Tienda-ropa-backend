@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const playlistController_1 = require("../controllers/playlistController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const router = (0, express_1.Router)();
+router.get('/', playlistController_1.getPlaylist);
+router.post('/', authMiddleware_1.authenticateToken, playlistController_1.addVideoToPlaylist);
+router.put('/reorder', authMiddleware_1.authenticateToken, playlistController_1.reorderPlaylist);
+router.delete('/:id', authMiddleware_1.authenticateToken, playlistController_1.deleteVideoFromPlaylist);
+exports.default = router;

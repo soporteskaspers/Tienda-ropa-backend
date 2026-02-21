@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const productController_1 = require("../controllers/productController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const multer_1 = require("../config/multer");
+const router = (0, express_1.Router)();
+router.get('/', productController_1.getAllProducts);
+router.get('/:id', productController_1.getProductById);
+router.post('/', authMiddleware_1.authenticateToken, productController_1.createProduct);
+router.put('/:id', authMiddleware_1.authenticateToken, productController_1.updateProduct);
+router.delete('/:id', authMiddleware_1.authenticateToken, productController_1.deleteProduct);
+router.post('/:id/images', authMiddleware_1.authenticateToken, multer_1.uploadProductImages.array('images', 10), productController_1.uploadProductImage);
+router.delete('/:id/images/:imageId', authMiddleware_1.authenticateToken, productController_1.deleteProductImage);
+router.put('/:id/main-image', authMiddleware_1.authenticateToken, productController_1.setMainImage);
+exports.default = router;
